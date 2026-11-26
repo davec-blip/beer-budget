@@ -10,6 +10,7 @@ import { DeltaPill } from '@/components/DeltaPill'
 import { ResetMarker } from '@/components/ResetMarker'
 import { BudgetLogChart } from '@/components/BudgetLogChart'
 import { DrinksChart } from '@/components/DrinksChart'
+import { DrinkStats } from '@/components/DrinkStats'
 import { WindowToggle, type Window } from '@/components/WindowToggle'
 
 type Tab = 'drinks' | 'budget'
@@ -154,6 +155,7 @@ export default function LogPage() {
             <>
               <WindowToggle value={window} onChange={setWindow} />
               <DrinksChart data={drinksChartData} />
+              <DrinkStats data={drinksChartData} />
             </>
           )}
 
