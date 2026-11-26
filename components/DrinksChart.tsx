@@ -31,16 +31,22 @@ export function DrinksChart({ data }: Props) {
   return (
     <div className="bg-gray-50 rounded-lg p-3 mb-4">
       <ResponsiveContainer width="100%" height={120}>
-        <BarChart data={data} barSize={8}>
+        <BarChart data={data} barSize={8} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
           <XAxis
             dataKey="date"
             tickFormatter={(d) => format(parseISO(d), 'M/d')}
             tick={{ fontSize: 10, fill: '#9CA3AF' }}
-            axisLine={false}
+            axisLine={{ stroke: '#D1D5DB' }}
             tickLine={false}
             interval="preserveStartEnd"
           />
-          <YAxis hide allowDecimals={false} />
+          <YAxis
+            allowDecimals={false}
+            width={24}
+            tick={{ fontSize: 10, fill: '#9CA3AF' }}
+            axisLine={{ stroke: '#D1D5DB' }}
+            tickLine={false}
+          />
           <Tooltip
             formatter={(v: number) => [v, 'Drinks']}
             labelFormatter={(l) => format(parseISO(l as string), 'MMM d')}

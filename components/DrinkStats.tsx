@@ -75,14 +75,20 @@ export function DrinkStats({ data }: Props) {
       <div className="bg-gray-50 rounded-lg p-3">
         <p className="text-xs text-gray-500 mb-1">Avg by day of week</p>
         <ResponsiveContainer width="100%" height={110}>
-          <BarChart data={stats.byDay} margin={{ top: 14, right: 0, left: 0, bottom: 0 }}>
+          <BarChart data={stats.byDay} margin={{ top: 14, right: 4, left: 0, bottom: 0 }}>
             <XAxis
               dataKey="day"
               tick={{ fontSize: 10, fill: '#9CA3AF' }}
-              axisLine={false}
+              axisLine={{ stroke: '#D1D5DB' }}
               tickLine={false}
             />
-            <YAxis hide />
+            <YAxis
+              width={24}
+              tickFormatter={(v: number) => fmt(v)}
+              tick={{ fontSize: 10, fill: '#9CA3AF' }}
+              axisLine={{ stroke: '#D1D5DB' }}
+              tickLine={false}
+            />
             <Tooltip
               cursor={{ fill: 'rgba(0,0,0,0.04)' }}
               formatter={(v: number) => [fmt(v), 'Avg drinks']}

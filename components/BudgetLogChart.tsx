@@ -25,15 +25,22 @@ export function BudgetLogChart({ data }: Props) {
   return (
     <div className="bg-gray-50 rounded-lg p-3 mb-4">
       <ResponsiveContainer width="100%" height={120}>
-        <LineChart data={data}>
+        <LineChart data={data} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
           <XAxis
             dataKey="date"
             tickFormatter={(d) => format(parseISO(d), 'M/d')}
             tick={{ fontSize: 10, fill: '#9CA3AF' }}
-            axisLine={false}
+            axisLine={{ stroke: '#D1D5DB' }}
+            tickLine={false}
+            interval="preserveStartEnd"
+          />
+          <YAxis
+            width={28}
+            tickFormatter={(v: number) => String(Number(v.toFixed(1)))}
+            tick={{ fontSize: 10, fill: '#9CA3AF' }}
+            axisLine={{ stroke: '#D1D5DB' }}
             tickLine={false}
           />
-          <YAxis hide />
           <Tooltip
             formatter={(v: number) => [v.toFixed(1), 'Budget']}
             labelFormatter={(l) => format(parseISO(l as string), 'MMM d')}
