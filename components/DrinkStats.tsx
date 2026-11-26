@@ -16,7 +16,7 @@ interface Props {
 const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 function fmt(n: number): string {
-  return String(Number(n.toFixed(1)))
+  return n.toFixed(1)
 }
 
 function median(values: number[]): number {
@@ -84,7 +84,7 @@ export function DrinkStats({ data }: Props) {
             />
             <YAxis
               width={24}
-              tickFormatter={(v: number) => fmt(v)}
+              tickFormatter={(v: number) => String(Number(v.toFixed(1)))}
               tick={{ fontSize: 10, fill: '#9CA3AF' }}
               axisLine={{ stroke: '#D1D5DB' }}
               tickLine={false}
